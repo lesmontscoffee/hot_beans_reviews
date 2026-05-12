@@ -15,84 +15,8 @@
                 </svg>
             </a>
         </li>
-        <li class="before:content-['/'] before:px-1.5"><a href="javascript:;">Contract</a></li>
+        <li class="before:content-['/'] before:px-1.5"><a href="javascript:;">Table</a></li>
     </ol>
-    <!-- <div class="panel mb-4">
-        <label class="text-lg font-bold mb-1 block">Color note</label>
-        <div class="grid grid-cols-2 md:flex lg:flex gap-4">
-            <div class="p-3 m-3 border border-gray-300 rounded-lg">
-                <label class="text-sm font-bold mb-1 block">Sample</label>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: blue;"></div>
-                    <span>Sent</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: orange;"></div>
-                    <span>Unsent (or blank)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: green;"></div>
-                    <span>Approved</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: red;"></div>
-                    <span>Rejected</span>
-                </div>
-            </div>
-
-            <div class="p-3 m-3 border border-gray-300 rounded-lg">
-                <label class="text-sm font-bold mb-1 block">Status</label>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: yellow;"></div>
-                    <span>SI Done</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: purple;"></div>
-                    <span>Undone (or blank)</span>
-                </div>
-            </div>
-
-            <div class="p-3 m-3 border border-gray-300 rounded-lg">
-                <label class="text-sm font-bold mb-1 block">Booking</label>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: greenyellow;"></div>
-                    <span>Sent</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: mediumpurple;"></div>
-                    <span>Unsent (blank)</span>
-                </div>
-            </div>
-
-            <div class="p-3 m-3 border border-gray-300 rounded-lg">
-                <label class="text-sm font-bold mb-1 block">Price</label>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: cyan;"></div>
-                    <span>Fixed</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: darkred;"></div>
-                    <span>Not yet (blank or 0)</span>
-                </div>
-            </div>
-
-            <div class="p-3 m-3 border border-gray-300 rounded-lg">
-                <label class="text-sm font-bold mb-1 block">Docs</label>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: brown;"></div>
-                    <span>Done</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: deepskyblue;"></div>
-                    <span>Received</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-4 h-4" style="border-radius: 10px; background-color: gray;"></div>
-                    <span>Not yet (or blank)</span>
-                </div>
-            </div>
-        </div>
-    </div> -->
     <div class="panel">
        <div class="flex items-center justify-between mb-4">
             <!-- Search Form -->
@@ -119,7 +43,9 @@
         <table class="table-striped table-hover"> 
             <thead> 
                 <tr> 
-                    <th>Table number</th> 
+                    <th>Table number</th>
+                    <th>Staff</th>
+                    <th>Created at</th>
                     <th class="!text-center">Actions</th> 
                 </tr> 
             </thead> 
@@ -127,8 +53,9 @@
                 {% csrf_token %} 
                 {% for table in tables %} 
                 <tr> 
-                    <td>{{ table.table_number }}</td> 
-                    
+                    <td>{{ table.table_number }}</td>
+                    <td>{{ table.staff }}</td>
+                    <td>{{ table.created_at|date:"d/m/Y H:i" }}</td>
                     <td class="!text-center"> 
                         <div class="flex items-center justify-center gap-4"> 
                             <a href="{% url 'table-update' table.pk %}" class="btn btn-sm btn-outline-primary"> Edit </a> 
@@ -206,14 +133,6 @@
     </div>
 </div>
 <script>
-    function toggleAdvancedSearch() {
-        const advancedSection = table.getElementById('advancedSearch');
-        if (advancedSection.classList.contains('hidden')) {
-            advancedSection.classList.remove('hidden');
-        } else {
-            advancedSection.classList.add('hidden');
-        }
-    }
     function showDeleteConfirmation(button) {
         const name = button.getAttribute('data-name');
         const deleteUrl = button.getAttribute('data-delete-url');

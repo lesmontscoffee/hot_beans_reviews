@@ -68,13 +68,13 @@
                     />
                 </div>
               </div>
-              <div id="group_address">
-                <label class="mt-2" for="address">Address</label>
+              <div id="group_password">
+                <label class="mt-2" for="password">Password</label>
                 <div class="flex items-center gap-2">
                     <input
-                        id="address"
-                        type="text"
-                        name="address"
+                        id="password"
+                        type="password"
+                        name="password"
                         class="form-input"
                     />
                 </div>
@@ -95,7 +95,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         const staffForm = document.getElementById('staffForm');
         const requiredFields = [
-            'name', 'address'
+            'name', 'password'
         ];
 
         requiredFields.forEach(field => {
@@ -114,7 +114,7 @@
         event.preventDefault();
 
         const requiredFields = [
-            'name', 'address'
+            'name', 'password'
         ];
         if (requiredFields.some(field => !staffForm[field].value)) {
             requiredFields.forEach(field => {

@@ -7,6 +7,8 @@ from django.db.models.functions import Cast
 from django.urls import reverse
 
 from .models import Table
+from staffs.models import Staff
+
 import os
 from django.core.files.storage import default_storage
 from django.contrib.auth.decorators import login_required
@@ -31,14 +33,11 @@ class TableListView:
                 Q(table_number__icontains=query_table_number_search)
             )
        
-        sum_quantity = tables.aggregate(
-            total=Sum(Cast('quantity', FloatField()))
-        )['total'] or 0
         paginator = Paginator(tables, per_page)
         page_number = request.GET.get('page')
         page_obj = paginator.get_page(page_number)
 
-        return render(request, 'tables/list.html', {'tables': page_obj, 'per_page_options': per_page_options, 'per_page': int(per_page), 'sum_quantity': sum_quantity})
+        return render(request, 'tables/list.html', {'tables': page_obj, 'per_page_options': per_page_options, 'per_page': int(per_page)})
     
     @login_required(login_url="login_cms")
     def create_table(request):
@@ -46,24 +45,25 @@ class TableListView:
             try:
                 # Lấy dữ liệu từ request.POST
                 table_number = request.POST.get('table_number')
-                staffs = request.POST.get('staffs')
+                staff = request.POST.get('staff')
                 
+                staff_instance = Staff.objects.get(name=staff)
                 table = Table(
                     table_number=table_number,
-                    staffs=staffs,
+                    staff=staff_instance,
                 )
                 table.save()
                 
                 return JsonResponse({
                     'status': 'success',
-                    'message': 'Create contract success!',
+                    'message': 'Create table success!',
                     'redirect': reverse('table-list')
                 })
             except Exception as e:
                 print("Error:", str(e))  # Debug log
                 return JsonResponse({
                     'status': 'error',
-                    'message': f'Error when creating contract: {str(e)}'
+                    'message': f'Error when creating table: {str(e)}'
                 }, status=400)  
         
         return render(request, 'tables/create.html')
@@ -74,19 +74,22 @@ class TableListView:
         if request.method == 'POST':
             try:               
                 table_number = request.POST.get('table_number')
-
+                staff = request.POST.get('staff')
+        
+                staff_instance = Staff.objects.get(name=staff)
                 table.table_number = table_number
+                table.staff = staff_instance
 
                 table.save()
                 return JsonResponse({
                     'status': 'success',
-                    'message': 'Edit contract success!',
+                    'message': 'Edit table success!',
                     'redirect': reverse('table-list')
                 })
             except Exception as e:
                 return JsonResponse({
                     'status': 'error',
-                    'message': f'Error when updating contract: {str(e)}'
+                    'message': f'Error when updating table: {str(e)}'
                 }, status=400)
         
         return render(request, 'tables/update.html', {'table': table})
@@ -99,10 +102,10 @@ class TableListView:
                 table.delete()
                 return JsonResponse({
                     'status': 'success',
-                    'message': 'Delete contract success!',
+                    'message': 'Delete table success!',
                 }, status=200)
             except Exception as e:
                 return JsonResponse({
                     'status': 'error',
-                    'message': f'Error when deleting contract: {str(e)}',
+                    'message': f'Error when deleting table: {str(e)}',
                 }, status=400)
