@@ -44,7 +44,10 @@
             <thead> 
                 <tr> 
                     <th>Table number</th>
+                    <th>Conditions</th>
                     <th>Staff</th>
+                    <th>Is Reviewed</th>
+                    <th>Review</th>
                     <th>Created at</th>
                     <th class="!text-center">Actions</th> 
                 </tr> 
@@ -54,11 +57,32 @@
                 {% for table in tables %} 
                 <tr> 
                     <td>{{ table.table_number }}</td>
+                    <td>{{ table.conditions|default:"-" }}</td>
                     <td>{{ table.staff }}</td>
+                    <td>{{ table.is_reviewed|yesno:"Yes,No" }}</td>
+                    <td>
+                        <div class="review-container" style="font-size: 0.9em; line-height: 1.4;">
+                            {% for category, details in table.review_content.items %}
+                                <div class="review-item" style="margin-bottom: 4px;">
+                                    <strong>{{ category|title|cut:"_" }}:</strong> 
+                                    {% if category == "visit_count" %}
+                                        {{ details }}
+                                    {% else %}
+                                        <span>
+                                            Rating: <b>{{ details.rating|default:"N/A" }}</b>
+                                            {% if details.note %}
+                                                | <i>"{{ details.note }}"</i>
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </td>
                     <td>{{ table.created_at|date:"d/m/Y H:i" }}</td>
                     <td class="!text-center"> 
                         <div class="flex items-center justify-center gap-4"> 
-                            <a href="{% url 'table-update' table.pk %}" class="btn btn-sm btn-outline-primary"> Edit </a> 
+                            <!-- <a href="{% url 'table-update' table.pk %}" class="btn btn-sm btn-outline-primary"> Edit </a>  -->
                             <button class="btn btn-sm btn-outline-danger" data-delete-url="{% url 'table-delete' table.pk %}" data-name="{{ table.table_number }}" onclick="showDeleteConfirmation(this)"> Delete </button> 
                         </div> 
                     </td> 

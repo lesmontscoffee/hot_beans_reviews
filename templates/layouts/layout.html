@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Django{% endblock %}</title>
+    <title>{% block title %}Hot Beans Reviews{% endblock %}</title>
     <meta name="description"
         content="{% block meta_description %}Mô tả mặc định về trang web của bạn (150-160 ký tự){% endblock %}">
 
@@ -29,7 +29,12 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'cassets/images/logo.png' %}">
-
+    <link
+      rel="stylesheet"
+      type="text/css"
+      media="screen"
+      href="{% static 'css/style.css' %}"
+    />
     <!-- CSS -->
     {% include 'layouts/css.html' %}
 
@@ -56,7 +61,7 @@
     {
         "@context": "http://schema.org",
         "@type": "WebSite",
-        "name": "{% block schema_name %}Tên trang web của bạn{% endblock %}",
+        "name": "{% block schema_name %}Hot Beans Reviews{% endblock %}",
         "url": "{% block schema_url %}{{ request.build_absolute_uri }}{% endblock %}"
     }
     </script>

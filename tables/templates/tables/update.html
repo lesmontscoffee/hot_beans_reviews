@@ -50,13 +50,13 @@
         id="tableForm"
         method="post"
         enctype="multipart/form-data"
-        action="{% url 'document-update' document.id %}"
+        action="{% url 'table-update' table.id %}"
         class="space-y-5"
       >
         {% csrf_token %}
         <div class="flex flex-col md:flex-row gap-8">
           <div class="w-full space-y-6">
-            <div class="grid grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 gap-4">
               <div id="group_table_number">
                 <label class="mt-2" for="table_number">Table number</label>
                 <div class="flex items-center gap-2">
@@ -65,7 +65,7 @@
                     type="text"
                     name="table_number"
                     class="form-input"
-                    value="{{ document.table_number }}"
+                    value="{{ table.table_number }}"
                   />
                 </div>
               </div>
@@ -77,7 +77,7 @@
                     type="text"
                     name="staff"
                     class="form-input"
-                    value="{{ document.staff }}"
+                    value="{{ table.staff }}"
                   />
                 </div>
               </div>

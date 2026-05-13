@@ -2,8 +2,72 @@
 {% load static %}
 
 {% block content %}
-
-<div>
+<div class="container mt-4">
+    <div>
+        {% if request.session.staff_id %}
+        <span class="me-2">Hello, <strong>{{ request.session.staff_name }}</strong></span>
+            <div class="d-flex align-items-center gap-2">
+                <a href="{% url 'change_password_fe' %}" class="btn-lg-fe btn-change-password-fe">
+                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Change Password</div>
+                </a>
+                <a href="{% url 'logout_fe' %}" class="btn-lg-fe btn-logout-fe">
+                    <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Logout</div>
+                </a>
+            </div>
+        {% else %}
+            <div class="d-flex justify-end">
+                <a href="{% url 'login_fe' %}" class="btn-lg-fe btn-primary-fe">Login</a>
+            </div>
+        {% endif %}
+    </div>
+    <hr>
+    
+    <div class="mt-4">
+        <h3>List Tables</h3>
+        <a href="{% url 'table_create_fe' %}" class="btn-lg-fe btn-review-fe mb-3">Create Table</a>
+        {% if request.session.staff_id %}
+          <div class="table-container-fe">
+              {% if staff_tables %}
+                <table class="custom-table-fe">
+                    <thead>
+                        <tr>
+                            <th>Table number</th>
+                            <th>Created at</th>
+                            <th style="text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% csrf_token %}
+                        {% for table in staff_tables %}
+                        <tr>
+                            <td data-label="Table number">{{ table.table_number }}</td>
+                            <td data-label="Created at">{{ table.created_at|date:"d/m/Y H:i" }}</td>
+                            <td data-label="Actions">
+                                <div class="action-group-fe">
+                                    <a href="{% url 'table_update_fe' table.pk %}" class="btn-sm-fe btn-update-fe">
+                                        Update
+                                    </a>
+                                    <a href="{% url 'table_review_fe' table.pk %}" class="btn-sm-fe btn-review-fe">
+                                        Review
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+              {% else %}
+              <div class="panel">
+                  <p class="text-muted">You don't have any tables that need review.</p>
+              </div>
+              {% endif %}
+          </div>
+        {% else %}
+          <div class="alert alert-info">
+              Please login to view your tables.
+          </div>
+        {% endif %}
+    </div>
+    
 </div>
-
 {% endblock %}

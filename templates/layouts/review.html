@@ -1,0 +1,107 @@
+{% extends 'layouts/layout.html' %}
+{% block content %}
+<style>
+    .star-rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+    .star-rating input { display: none; }
+    .star-rating label {
+        font-size: 2rem;
+        color: #ddd;
+        cursor: pointer;
+    }
+    .star-rating input:checked ~ label { color: #ffc107; }
+    .star-rating label:hover, .star-rating label:hover ~ label { color: #ffdb70; }
+    
+    @media (max-width: 768px) {
+        .question-text { font-size: 1rem; }
+        .star-rating label { font-size: 1.5rem; }
+    }
+</style>
+
+<div class="m-3">
+    <div class="card shadow">
+        <div class="card-header text-center" style="background-color: #034638;">
+            <h3 class="mb-0" style="color: #fff;">Customer Review - Table {{ table.table_number }}</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-4 p-3 border-bottom">
+                    <label class="form-label font-weight-bold">1. How many times have you visited Hot Beans?</label>
+                    <p class="text-muted small">Bạn đã ghé Hot Beans bao nhiêu lần?</p>
+                    <input type="text" name="visit_count" class="form-control" placeholder="Your answer...">
+                </div>
+
+                <div class="mb-4 p-3 border-bottom">
+                    <label class="form-label font-weight-bold">2. Was Hot Beans table services up to your standard today?</label>
+                    <p class="text-muted small">Dịch vụ phục vụ tại Hot Beans hôm nay có đáp ứng được tiêu chuẩn của bạn không?</p>
+                    <div class="star-rating mb-2">
+                        {% for i in "54321"|make_list %}
+                        <input type="radio" id="s-{{i}}" name="service_rating" value="{{i}}">
+                        <label for="s-{{i}}">★</label>
+                        {% endfor %}
+                    </div>
+                    <textarea name="service_note" class="form-control mt-2" rows="2" placeholder="Any notes about our service?"></textarea>
+                </div>
+
+                {% if is_ordered_food == True %}
+                <div class="mb-4 p-3 border-bottom">
+                    <label class="form-label font-weight-bold">3. Did you enjoy your food/dishes at Hot Beans today?</label>
+                    <p class="text-muted small">Bạn có hài lòng với món ăn tại Hot Beans hôm nay không?</p>
+                    <div class="star-rating mb-2">
+                        {% for i in "54321"|make_list %}
+                        <input type="radio" id="f-{{i}}" name="food_rating" value="{{i}}">
+                        <label for="f-{{i}}">★</label>
+                        {% endfor %}
+                    </div>
+                    <textarea name="food_note" class="form-control mt-2" rows="2" placeholder="Tell us about the food..."></textarea>
+                </div>
+                {% endif %}
+                {% if is_ordered_drink == True %}
+                <div class="mb-4 p-3">
+                    <label class="form-label font-weight-bold">4. Did you enjoy your drinks at Hot Beans today?</label>
+                    <p class="text-muted small">Bạn có hài lòng với đồ uống tại Hot Beans hôm nay không?</p>
+                    <div class="star-rating mb-2">
+                        {% for i in "54321"|make_list %}
+                        <input type="radio" id="d-{{i}}" name="drink_rating" value="{{i}}">
+                        <label for="d-{{i}}">★</label>
+                        {% endfor %}
+                    </div>
+                    <textarea name="drink_note" class="form-control mt-2" rows="2" placeholder="Tell us about the drinks..."></textarea>
+                </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn-lg-fe btn-primary-fe">Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% if messages %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        {% for message in messages %}
+            Swal.fire({
+                title: "{{ message.tags|upper }}",
+                text: "{{ message }}",
+                icon: "{{ message.tags }}",
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                {% if message.tags == 'success' %}
+                    window.location.href = "{% url 'home_page' %}";
+                {% endif %}
+            });
+        {% endfor %}
+    });
+</script>
+{% endif %}
+{% endblock %}
