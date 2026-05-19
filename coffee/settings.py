@@ -25,6 +25,7 @@ CSRF_TRUSTED_ORIGINS = [
     'http://localhost:7070',
     'http://localhost:8001',
     'http://127.0.0.1:8001',
+    'https://review.hotbeans.coffee'
 ]
 
 # Cấu hình Tesseract cho Linux (Docker)
